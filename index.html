@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1A6B4A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="طمأنينة">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <title>طمأنينة | Tumaʾninah</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 5C14 5 8 11 8 18C8 25 13 31 18 31C23 31 28 25 28 18C28 11 22 5 18 5Z" fill="none" stroke="#2D9168" stroke-width="1.8"/>
+      <path d="M18 5V31" stroke="#2D9168" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M18 13L22 11" stroke="#2D9168" stroke-width="1" stroke-linecap="round"/>
+      <path d="M18 19L23 17" stroke="#2D9168" stroke-width="1" stroke-linecap="round"/>
+      <path d="M18 25L21 23" stroke="#2D9168" stroke-width="1" stroke-linecap="round"/>
+      <path d="M18 16L14 14" stroke="#2D9168" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <span>طمأنينة</span>
+  </div>
+  
+  <div class="theme-toggle">
+    <button class="theme-btn" id="themeBtn">
+      <span id="themeIcon">🌙</span>
+    </button>
+    <div class="theme-dropdown" id="themeDropdown">
+      <div onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> الوضع الفاتح</div>
+      <div onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> الوضع الداكن</div>
+      <div onclick="setTheme('system')"><i class="fa-solid fa-gears"></i> حسب النظام</div>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <button class="nav-link active" data-page="home" onclick="showPage('home')"><i class="fa-solid fa-house-chimney"></i></button>
+    <button class="nav-link" data-page="quran" onclick="showPage('quran')">القرآن</button>
+    <button class="nav-link" data-page="azkar" onclick="showPage('azkar')">الأذكار</button>
+    <button class="nav-link" data-page="hisnul" onclick="showPage('hisnul')">حصن المسلم</button>
+    <button class="nav-link" data-page="tasbeeh" onclick="showPage('tasbeeh')">المسبحة</button>
+    <button class="nav-link" data-page="hadith" onclick="showPage('hadith')">الأحاديث</button>
+    <button class="nav-link" data-page="prayer" onclick="showPage('prayer')">مواقيت الصلاة</button>
+    <button class="nav-link" data-page="qibla" onclick="showPage('qibla')">القبلة</button>
+    <button class="nav-link" data-page="wudu" onclick="showPage('wudu')">الوضوء</button>
+    <button class="nav-link" data-page="stories" onclick="showPage('stories')">📖 القصص</button>
+    <button class="nav-link" data-page="asmaa" onclick="showPage('asmaa')">☁️ الأسماء</button>
+    <button class="nav-link" data-page="khatma" onclick="showPage('khatma')">📖 الختمة</button>
+    <button class="nav-link" data-page="calendar" onclick="showPage('calendar')">📅 التقويم</button>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:8px">
+    <div class="hijri-badge" id="hijriDate">جارٍ التحميل...</div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="قائمة">☰</button>
+  </div>
+</nav>
+
+
+<!-- ===== MOBILE NAV ===== -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-link" data-page="home" onclick="showPage('home'); toggleMobileMenu()"><i class="fa-solid fa-house-chimney"></i> الرئيسية</button>
+  <button class="mobile-nav-link" data-page="quran" onclick="showPage('quran'); toggleMobileMenu()"><i class="fa-solid fa-book-quran"></i> القرآن الكريم</button>
+  <button class="mobile-nav-link" data-page="azkar" onclick="showPage('azkar'); toggleMobileMenu()">🤲 الأذكار</button>
+  <button class="mobile-nav-link" data-page="hisnul" onclick="showPage('hisnul'); toggleMobileMenu()">🛡️ حصن المسلم</button>
+  <button class="mobile-nav-link" data-page="tasbeeh" onclick="showPage('tasbeeh'); toggleMobileMenu()">📿 المسبحة</button>
+  <button class="mobile-nav-link" data-page="hadith" onclick="showPage('hadith'); toggleMobileMenu()">📜 الأحاديث</button>
+  <button class="mobile-nav-link" data-page="prayer" onclick="showPage('prayer'); toggleMobileMenu()"><i class="fa-solid fa-clock"></i> مواقيت الصلاة</button>
+  <button class="mobile-nav-link" data-page="qibla" onclick="showPage('qibla'); toggleMobileMenu()"><i class="fa-solid fa-compass"></i> القبلة</button>
+  <button class="mobile-nav-link" data-page="wudu" onclick="showPage('wudu'); toggleMobileMenu()"><i class="fa-solid fa-droplet"></i> الوضوء</button>
+  <button class="mobile-nav-link" data-page="stories" onclick="showPage('stories'); toggleMobileMenu()">📖 قصص القرآن</button>
+  <button class="mobile-nav-link" data-page="asmaa" onclick="showPage('asmaa'); toggleMobileMenu()">☁️ أسماء الله</button>
+  <button class="mobile-nav-link" data-page="khatma" onclick="showPage('khatma'); toggleMobileMenu()">📖 ختمة القرآن</button>
+  <button class="mobile-nav-link" data-page="calendar" onclick="showPage('calendar'); toggleMobileMenu()">📅 التقويم الإسلامي</button>
+</div>
+
+
+<!-- ===== SALAT TOAST ===== -->
+<div id="salat-ala-nabi-toast" class="salat-toast salat-toast--hidden">
+  <div class="salat-toast__content">
+    <!-- <i class="fa-solid fa-praying-hands"></i> -->
+    <!-- <span class="salat-toast__text">اللهم صلِّ على محمد وعلى آل محمد</span> -->
+    <!-- <button class="salat-toast__close" type="button" aria-label="إخفاء">✕</button> -->
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="hero-subtitle">مرحباً بك في موقع طمأنينة — لوحتك اليومية للقرآن، الأذكار، ومواقيت الصلاة</div>
+    </div>
+
+    <div id="home-prayer-widget"></div>
+
+    <div class="cards-grid">
+      <div class="feature-card" onclick="showPage('quran')"><span class="card-icon">📖</span><div class="card-title">القرآن الكريم</div><div class="card-desc">تصفح السور والآيات الكريمة بسهولة</div></div>
+      <div class="feature-card" onclick="showPage('azkar')"><span class="card-icon">🤲</span><div class="card-title">الأذكار اليومية</div><div class="card-desc">أذكار الصباح والمساء من السنة النبوية</div></div>
+      <div class="feature-card" onclick="showPage('hisnul')"><span class="card-icon">🛡️</span><div class="card-title">حصن المسلم</div><div class="card-desc">الأدعية والأذكار المأثورة للحفظ</div></div>
+      <div class="feature-card" onclick="showPage('tasbeeh')"><span class="card-icon">📿</span><div class="card-title">المسبحة الإلكترونية</div><div class="card-desc">عدّ التسبيح والأذكار بسهولة</div></div>
+      <div class="feature-card" onclick="showPage('hadith')"><span class="card-icon">📜</span><div class="card-title">الأحاديث النبوية</div><div class="card-desc">أحاديث مختارة من كتب السنة</div></div>
+      <div class="feature-card" onclick="showPage('prayer')"><span class="card-icon">🕌</span><div class="card-title">مواقيت الصلاة</div><div class="card-desc">أوقات الصلاة حسب موقعك</div></div>
+      <div class="feature-card" onclick="showPage('qibla')"><span class="card-icon">🧭</span><div class="card-title">اتجاه القبلة</div><div class="card-desc">تحديد اتجاه القبلة بدقة</div></div>
+      <div class="feature-card" onclick="showPage('wudu')"><span class="card-icon">💧</span><div class="card-title">تعليم الوضوء</div><div class="card-desc">خطوات الوضوء مع فيديو توضيحي</div></div>
+      <div class="feature-card" onclick="showPage('stories')"><span class="card-icon">📖</span><div class="card-title">قصص القرآن</div><div class="card-desc">قصص الأنبياء والرسل عليهم السلام</div></div>
+      <div class="feature-card" onclick="showPage('asmaa')"><span class="card-icon">☁️</span><div class="card-title">أسماء الله الحسنى</div><div class="card-desc">99 اسمًا لله تعالى ومعانيها</div></div>
+      <div class="feature-card" onclick="showPage('khatma')"><span class="card-icon">📖</span><div class="card-title">ختمة القرآن</div><div class="card-desc">تتبع تقدمك في ختم القرآن الكريم</div></div>
+      <div class="feature-card" onclick="showPage('calendar')"><span class="card-icon">📅</span><div class="card-title">التقويم الإسلامي</div><div class="card-desc">المناسبات الإسلامية والتواريخ الهامة</div></div>
+    </div>
+
+    <div class="golden-line"></div>
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <div class="daily-verse-wrapper glass" id="daily-verse-section"></div>
+  </div>
+
+  <!-- ===== QURAN PAGE ===== -->
+  <div class="page" id="page-quran">
+    <div class="section-header"><div class="section-title">القرآن الكريم</div></div>
+    <input class="search-box" type="text" placeholder="ابحث عن سورة..." id="surahSearch" oninput="filterSurahs(this.value)" dir="rtl">
+    <div class="surah-grid" id="surahGrid"><div class="loader"><div class="spinner"></div>جارٍ تحميل السور...</div></div>
+    <div class="quran-reader" id="quranReader"><button class="back-btn" onclick="closeReader()">← رجوع</button><div id="readerContent"></div></div>
+  </div>
+
+  <!-- ===== AZKAR PAGE ===== -->
+  <div class="page" id="page-azkar">
+    <div class="section-header"><div class="section-title">الأذكار اليومية</div></div>
+    <div class="azkar-categories">
+      <button class="azkar-cat-btn active" onclick="loadAzkar('morning',this)">أذكار الصباح</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('evening',this)">أذكار المساء</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('sleep',this)">أذكار النوم</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('wakeup',this)">أذكار الاستيقاظ</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('prayer',this)">أذكار بعد الصلاة</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('eating',this)">أذكار الطعام</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('leavingHome',this)">الخروج من المنزل</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('enteringHome',this)">دخول المنزل</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('mosque',this)">دخول المسجد</button>
+      <button class="azkar-cat-btn" onclick="loadAzkar('stress',this)">الهم والحزن</button>
+    </div>
+    <div id="azkarContent"><div class="loader"><div class="spinner"></div>جارٍ التحميل...</div></div>
+  </div>
+
+  <!-- ===== HISNUL PAGE ===== -->
+  <div class="page" id="page-hisnul">
+    <div class="section-header"><div class="section-title">حصن المسلم</div></div>
+    <div class="hisnul-grid" id="hisnulGrid"></div>
+    <div class="hisnul-detail" id="hisnulDetail"><button class="back-btn" onclick="closeHisnul()">← رجوع</button><div id="hisnulContent"></div></div>
+  </div>
+
+  <!-- ===== TASBEEH PAGE ===== -->
+  <div class="page" id="page-tasbeeh">
+    <div class="section-header"><div class="section-title">المسبحة الإلكترونية</div></div>
+    <div class="tasbeeh-wrapper">
+      <div class="tasbeeh-list glass"><div class="tasbeeh-header">اختر الذِكر</div><div id="tasbeehList"></div></div>
+      <div class="tasbeeh-counter glass-strong">
+        <div class="tasbeeh-current-text" id="tasbeehCurrentText">سُبْحَانَ اللَّهِ</div>
+        <div class="tasbeeh-sub" id="tasbeehCurrentTarget">الهدف: 33 مرة</div>
+        <div class="tasbeeh-display"><div class="tasbeeh-label">العدد الحالي</div><div class="tasbeeh-number" id="tasbeehCount">0</div></div>
+        <div class="tasbeeh-actions"><button class="tasbeeh-btn main" onclick="incrementTasbeeh()">تسبيح</button><button class="tasbeeh-btn secondary" onclick="resetTasbeeh()">تصفير</button></div>
+        <div class="tasbeeh-note">يمكنك استخدام هذه المسبحة لذكر: سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله، الصلاة على النبي ﷺ وغيرها.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HADITH PAGE ===== -->
+  <div class="page" id="page-hadith">
+    <div class="section-header"><div class="section-title">الأحاديث النبوية الشريفة</div></div>
+    <div class="tab-nav"><button class="tab-btn active" onclick="switchTab('hadith-random',this)">حديث اليوم</button><button class="tab-btn" onclick="switchTab('hadith-api',this)">من كتب الحديث</button></div>
+    <div class="tab-panel active" id="tab-hadith-random"><div id="hadithContent"><div class="loader"><div class="spinner"></div>جارٍ التحميل...</div></div><div style="text-align:center; margin-top:1rem"><button class="refresh-btn" onclick="loadHadithRandom()">↻ حديث آخر</button></div></div>
+    <div class="tab-panel" id="tab-hadith-api">
+      <form id="hadithApiForm" class="glass" style="padding:1rem 1.2rem; margin-bottom:1rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+          <div style="flex:1 1 160px;"><label for="hadithBookSelect" style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">اختر الكتاب</label><select id="hadithBookSelect" style="width:100%; padding:0.4rem 0.6rem; border-radius:10px; border:1px solid rgba(201,168,76,0.5); background:rgba(5,10,24,0.9); color:var(--text-white); font-family:'Cairo',sans-serif; font-size:0.85rem;"></select></div>
+          <div style="flex:1 1 120px;"><label for="hadithNumberInput" style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">رقم الحديث</label><input id="hadithNumberInput" type="number" min="1" style="width:100%; padding:0.4rem 0.6rem; border-radius:10px; border:1px solid rgba(201,168,76,0.5); background:rgba(5,10,24,0.9); color:var(--text-white); font-family:'Cairo',sans-serif; font-size:0.85rem;"></div>
+          <div style="flex:0 0 auto; align-self:flex-end;"><button type="submit" class="tasbeeh-btn main" style="padding:0.5rem 1.2rem;">عرض الحديث</button></div>
+        </div>
+      </form>
+      <div id="hadithApiResult"><div class="loader">أدخل رقم الحديث من الكتاب المختار ثم اضغط "عرض الحديث".</div></div>
+    </div>
+  </div>
+
+  
+
+  <!-- ===== PRAYER PAGE ===== -->
+  <div class="page" id="page-prayer">
+    <div class="section-header"><div class="section-title">مواقيت الصلاة</div></div>
+    <div id="prayer-full-widget"><div class="loader"><div class="spinner"></div>جارٍ تحديد موقعك...</div></div>
+    <div class="glass" style="margin-top:1.4rem; padding:1rem 1.2rem;">
+      <h3 style="font-family:'Amiri',serif; font-size:1rem; color:var(--gold); margin-bottom:0.7rem;">إعدادات صوت الأذان</h3>
+      <div style="display:flex; flex-direction:column; gap:0.9rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+          <div class="glass" style="flex:1 1 220px; padding:0.8rem 1rem;"><div style="font-family:'Amiri',serif; font-size:0.95rem; color:var(--gold); margin-bottom:0.3rem;">أذان الشيخ مشاري راشد</div><div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">أذان بصوت الشيخ مشاري العفاسي.</div><div style="display:flex; gap:0.4rem; flex-wrap:wrap;"><button type="button" id="previewMisharyBtn" class="tasbeeh-btn secondary" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="previewAdhan('mishary')">▶️ استمع</button><button type="button" class="tasbeeh-btn main" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="setAdhanVoice('mishary')">تعيين <i class="fa-solid fa-circle-check"></i></button></div></div>
+          <div class="glass" style="flex:1 1 220px; padding:0.8rem 1rem;"><div style="font-family:'Amiri',serif; font-size:0.95rem; color:var(--gold); margin-bottom:0.3rem;">أذان الشيخ أحمد النفيس</div><div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">أذان بصوت الشيخ أحمد النفيس.</div><div style="display:flex; gap:0.4rem; flex-wrap:wrap;"><button type="button" id="previewMaqamBtn" class="tasbeeh-btn secondary" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="previewAdhan('maqam')">▶️ استمع</button><button type="button" class="tasbeeh-btn main" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="setAdhanVoice('maqam')">تعيين <i class="fa-solid fa-circle-check"></i></button></div></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center; justify-content:space-between;"><div style="flex:1 1 220px; font-size:0.82rem; color:var(--text-muted);" id="adhanCurrentVoiceInfo">المؤذن الحالي للأذان: مشاري راشد</div><div class="adhan-enable-wrapper"><button id="enableAdhanBtn" class="adhan-enable-btn" type="button">تفعيل الأذان</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QIBLA PAGE ===== -->
+  <div class="page" id="page-qibla">
+    <div class="section-header"><div class="section-title">🕋 اتجاه القبلة</div></div>
+    <div class="glass-strong" style="text-align: center; padding: 2rem;">
+      <div class="qibla-compass"><div class="compass-ring"><div class="compass-needle" id="qiblaNeedle"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><polygon points="20,5 15,35 20,30 25,35" fill="#C9A84C" stroke="#8B6914" stroke-width="1"/><circle cx="20" cy="20" r="3" fill="#8B6914"/></svg></div><div style="position: absolute; top: -10px; font-size: 12px; color: var(--gold);">N</div><div style="position: absolute; bottom: -10px; font-size: 12px; color: var(--gold);">S</div><div style="position: absolute; left: -10px; font-size: 12px; color: var(--gold);">W</div><div style="position: absolute; right: -10px; font-size: 12px; color: var(--gold);">E</div></div></div>
+      <div id="qiblaInfo" style="margin-top: 1rem; font-size: 1.1rem; color: var(--gold);">جاري تحديد اتجاه القبلة...</div>
+      <div id="locationInfo" style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);"></div>
+      <button onclick="getLocationManually()" class="refresh-btn" style="margin-top: 1rem;">📍 تحديث الموقع</button>
+    </div>
+  </div>
+
+  <!-- ===== WUDU PAGE ===== -->
+  <div class="page" id="page-wudu">
+    <div class="section-header"><div class="section-title"> تعليم الوضوء</div></div>
+    <div class="glass-strong" style="padding:1.6rem; margin-bottom:1.4rem;"><h3 style="font-family:'Amiri',serif; font-size:1.1rem; color:var(--gold); margin-bottom:0.6rem;">ما هو الوضوء؟</h3><p style="font-size:0.88rem; color:var(--text-muted); line-height:1.8; text-align:right;">الوضوء هو طهارة المسلم قبل الصلاة، وهو شرط لصحة الصلاة؛ يتوضأ المسلم فيزيل عن نفسه الحدث الأصغر، ويتقرب بذلك إلى الله عز وجل اتباعًا لسنة النبي ﷺ.</p></div>
+    <div class="glass" style="padding:1.4rem; margin-bottom:1.4rem;"><h3 style="font-family:'Amiri',serif; font-size:1.05rem; color:var(--gold); margin-bottom:0.8rem; text-align:right;">📖 خطوات الوضوء باختصار</h3><ol style="padding-right:1.2rem; text-align:right; font-size:0.9rem; color:var(--text-white); line-height:1.9;"><li>النية في القلب، ثم قول: <strong>بسم الله</strong>.</li><li>غسل الكفين ثلاث مرات.</li><li>المضمضة والاستنشاق ثلاث مرات.</li><li>غسل الوجه ثلاث مرات من منابت الشعر إلى أسفل الذقن، ومن الأذن للأذن.</li><li>غسل اليد اليمنى إلى المرفق ثلاث مرات، ثم اليسرى مثلها.</li><li>مسح الرأس مرة واحدة مع الأذنين.</li><li>غسل الرجل اليمنى إلى الكعبين ثلاث مرات، ثم اليسرى مثلها.</li></ol><p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.6rem;"><i class="fa-regular fa-circle-check"></i> هذه الخطوات على المشهور من أقوال الفقهاء.</p></div>
+    <div class="glass-strong" style="padding:1.6rem;"><h3 style="font-family:'Amiri',serif; font-size:1.05rem; color:var(--gold); margin-bottom:0.9rem; text-align:right;"><i class="fa-solid fa-video"></i> فيديو شرح الوضوء خطوة بخطوة</h3>
+      <div class="wudu-video-wrapper"><video id="wuduVideo" class="wudu-video" preload="metadata"><source src="video_2026-04-17_19-09-23.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video><div class="big-play-btn" id="bigPlayBtn"><i class="fa-solid fa-play"></i></div><div class="video-loading" id="videoLoading"></div><div class="video-controls" id="videoControls"><div class="progress-container" id="progressContainer"><div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div></div><div class="controls-row"><div class="controls-left"><button class="video-btn" id="playPauseBtn"><i class="fa-solid fa-play"></i></button><div class="volume-container"><button class="video-btn" id="volumeBtn"><i class="fa-solid fa-volume-up"></i></button><div class="volume-slider"><input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1"></div></div><div class="time-display"><span id="currentTime">0:00</span> / <span id="duration">0:00</span></div></div><div class="controls-right"><div style="position: relative;"><button class="speed-btn" id="speedBtn">⚡ <span id="currentSpeed">1x</span></button><div class="speed-menu" id="speedMenu"><div class="speed-option" data-speed="0.5">0.5x</div><div class="speed-option" data-speed="0.75">0.75x</div><div class="speed-option active" data-speed="1">1x</div><div class="speed-option" data-speed="1.25">1.25x</div><div class="speed-option" data-speed="1.5">1.5x</div><div class="speed-option" data-speed="2">2x</div></div></div><button class="fullscreen-btn" id="fullscreenBtn"><i class="fa-solid fa-expand"></i></button></div></div></div></div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.8rem; text-align:right;"><i class="fa-regular fa-circle-check"></i> شاهد الفيديو بهدوء، وكرّر الوضوء عمليًا حتى تثبت معك الخطوات.</p>
+    </div>
+  </div>
+
+  <!-- ===== STORIES PAGE ===== -->
+  <div class="page" id="page-stories">
+    <div class="section-header"><div class="section-title">📖 قصص القرآن الكريم</div></div>
+    <div class="stories-grid" id="storiesGrid"><div class="loader">جاري تحميل القصص...</div></div>
+    <div class="story-video-container glass-strong" id="storyVideoContainer" style="display: none;">
+      <div class="story-video-header"><button class="close-video-btn" onclick="closeStoryVideo()"><i class="fa-solid fa-times"></i> إغلاق</button><h3 id="storyVideoTitle" style="color: var(--gold); font-family: 'Amiri', serif;"></h3></div>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; margin: 1rem 0;"><iframe id="storyIframe" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" src="" title="قصة قرآنية" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="story-description" id="storyDescription"></div>
+    </div>
+  </div>
+
+  <!-- ===== ASMAA PAGE ===== -->
+  <div class="page" id="page-asmaa">
+    <div class="section-header"><div class="section-title">☁️ أسماء الله الحسنى</div></div>
+    <div class="asmaa-info glass" style="padding: 1rem; margin-bottom: 1.5rem; text-align: center;"><p style="color: var(--text-muted);">"لِلَّهِ الْأَسْمَاءُ الْحُسْنَى فَادْعُوهُ بِهَا" — الأعراف 180</p><p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">99 اسمًا لله تعالى، لكل اسم معنى عظيم وفضل كبير</p></div>
+    <input type="text" id="asmaaSearch" class="search-box" placeholder="🔍 ابحث عن اسم من أسماء الله..." oninput="filterAsmaa(this.value)">
+    <div class="asmaa-grid" id="asmaaGrid"><div class="loader"><div class="spinner"></div>جاري تحميل الأسماء...</div></div>
+    <div class="asmaa-detail glass-strong" id="asmaaDetail" style="display: none;"><div class="asmaa-detail-header"><button class="back-btn" onclick="closeAsmaaDetail()">← رجوع</button><div class="asmaa-tasbeeh" id="asmaaTasbeeh"><span id="asmaaCount">0</span><button onclick="countAsmaa()">📿 تسبيح</button><button onclick="resetAsmaa()">🔄 تصفير</button></div></div><div id="asmaaDetailContent"></div></div>
+  </div>
+
+  <!-- ===== KHATMA PAGE (ختمة القرآن) ===== -->
+  <div class="page" id="page-khatma">
+    <div class="section-header"><div class="section-title">📖 ختمة القرآن</div></div>
+    <div class="khatma-widget glass">
+      <div class="khatma-header"><i class="fa-solid fa-book-quran"></i><span>ختمة القرآن</span><span class="khatma-badge" id="khatmaBadge">0%</span></div>
+      <div class="khatma-progress-container"><div class="khatma-progress-bar" id="khatmaProgress"></div></div>
+      <div class="khatma-stats"><span><i class="fa-regular fa-layer-group"></i> الجزء <span id="currentJuz">1</span> / 30</span><span><i class="fa-regular fa-file-lines"></i> الصفحة <span id="currentPage">1</span> / 604</span><span><i class="fa-regular fa-calendar"></i> <span id="daysLeft">0</span> يوم متبقي</span></div>
+      <div class="khatma-add-goal"><input type="number" id="dailyGoalInput" placeholder="عدد الصفحات اليومية" min="1" max="50" value="5"><button onclick="addDailyGoal()" class="add-goal-btn"><i class="fa-solid fa-plus"></i> أضف هدف</button></div>
+      <div class="khatma-tasks-header"><span><i class="fa-regular fa-list-check"></i> مهام اليوم</span><span id="tasksProgress" class="tasks-progress">0/0</span></div>
+      <div class="khatma-tasks-list" id="khatmaTasksList"><div class="empty-tasks"> أضف هدفاً يومياً لتبدأ رحلة </div></div>
+      <button class="reset-khatma-btn" onclick="resetKhatma()"><i class="fa-solid fa-arrow-rotate-left"></i> إعادة تعيين الختمة</button>
+    </div>
+  </div>
+
+  <!-- ===== CALENDAR PAGE ===== -->
+  <div class="page" id="page-calendar">
+    <div class="section-header"><div class="section-title">📅 التقويم الإسلامي</div></div>
+    <div class="islamic-calendar glass">
+      <div class="calendar-header"><i class="fa-solid fa-calendar-alt"></i><span>المناسبات الإسلامية</span></div>
+      <div id="eventsList" class="events-list"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Bookmarks Sidebar -->
+<!-- <div class="bookmarks-sidebar" id="bookmarksSidebar">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(201,168,76,0.3);">
+    <h3 style="color: #C9A84C; margin: 0;"><i class="fa-regular fa-bookmark"></i> إشاراتي المرجعية</h3>
+    <button onclick="closeBookmarksSidebar()" style="background: rgba(231,76,60,0.2); border: none; color: #E74C3C; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;">✕</button>
+  </div>
+  <div id="bookmarksList" class="bookmarks-list">
+    <div class="bookmarks-empty">📭 لا توجد إشارات مرجعية</div>
+  </div>
+</div> -->
+<!-- =========================================== -->
+<!-- 
+<button class="bookmarks-toggle" onclick="toggleBookmarksSidebar()">
+  <i class="fa-regular fa-bookmark"></i>
+</button> -->
+
+
+<div id="bookmarksOverlay" class="bookmarks-overlay" onclick="closeBookmarksSidebar()"></div>
+<!-- ===== FONT CONTROLS ===== -->
+<div class="font-controls">
+  <button class="font-btn" onclick="changeFontSize('increase')"><i class="fa-solid fa-text-height"></i> +</button>
+  <button class="font-btn" onclick="changeFontSize('decrease')"><i class="fa-solid fa-text-height"></i> -</button>
+  <button class="font-btn" onclick="resetFontSize()"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+</div>
+
+<!-- ===== SCROLL TOP BUTTON ===== -->
+<button class="scroll-top-btn" id="scrollTopBtn" aria-label="العودة لأعلى الصفحة">
+  <svg class="scroll-progress" viewBox="0 0 40 40"><circle class="scroll-progress-bg" cx="20" cy="20" r="18"></circle><circle class="scroll-progress-bar" cx="20" cy="20" r="18"></circle></svg>
+  <span class="scroll-top-arrow">↑</span>
+</button>
+<!-- صفحة الراديو - الموقع الرسمي لإذاعة القرآن الكريم -->
+<div id="page-radio" class="page">
+  <div class="official-radio-container">
+    
+    <!-- الهيدر -->
+    <div class="radio-header-new">
+      <div class="radio-icon-new">
+        <i class="fas fa-tower-broadcast"></i>
+      </div>
+      <div class="radio-title-new">
+        <h2>📻 إذاعة القرآن الكريم - مصر</h2>
+        <p>البث المباشر الرسمي | من القاهرة</p>
+      </div>
+    </div>
+
+    <!-- مشغل الموقع الرسمي (يعمل 100%) -->
+    <div class="official-player-wrapper">
+      <iframe 
+        src="https://misrquran.gov.eg" 
+        width="100%" 
+        height="500" 
+        frameborder="0" 
+        style="border-radius: 24px; border: 1px solid rgba(201,168,76,0.3);"
+        title="إذاعة القرآن الكريم المصرية - الموقع الرسمي">
+      </iframe>
+    </div>
+
+    <!-- روابط مباشرة للاستماع (احتياطية) -->
+    <div class="direct-links-section">
+      <div class="links-title">
+        <i class="fas fa-headphones"></i>
+        <span>روابط استماع مباشرة (اختر الرابط الذي يعمل معك)</span>
+      </div>
+      <div class="links-buttons">
+        <button class="link-btn" onclick="playDirectRadio('https://stream.radiojar.com/4s5u5tfk8s8uv', this)">
+          <i class="fas fa-play-circle"></i> رابط 1 - خادم رئيسي
+        </button>
+        <button class="link-btn" onclick="playDirectRadio('https://stream.zeno.fm/70k6k3t1x1zuv', this)">
+          <i class="fas fa-play-circle"></i> رابط 2 - خادم بديل
+        </button>
+        <button class="link-btn" onclick="playDirectRadio('https://n05.radiojar.com/4s5u5tfk8s8uv?rj-ttl=5&rj-tok=AAABkP3ZwK4A1NVjK7VJkqLbKg', this)">
+          <i class="fas fa-play-circle"></i> رابط 3 - خادم احتياطي
+        </button>
+      </div>
+    </div>
+
+    <!-- مشغل صوت مخفي للتشغيل المباشر -->
+    <div class="hidden-player" id="hiddenPlayerSection" style="display: none; margin-top: 1rem;">
+      <audio id="directRadioPlayer" controls style="width: 100%; border-radius: 40px;">
+        <source src="" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت
+      </audio>
+      <div id="directRadioStatus" class="radio-status" style="margin-top: 10px; text-align: center;">
+        <i class="fas fa-info-circle"></i> اضغط على زر "تشغيل" في المشغل أعلاه
+      </div>
+    </div>
+
+    <!-- معلومات عن الإذاعة -->
+    <div class="radio-info-footer">
+      <div class="info-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>تأسست: 25 مارس 1964</span>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>القاهرة - مصر | تردد FM 98.2</span>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-globe"></i>
+        <span>أول إذاعة متخصصة في العالم الإسلامي</span>
+      </div>
+    </div>
+    
+    <div class="radio-tips">
+      <i class="fas fa-lightbulb"></i>
+      <div class="tips-text">
+        <strong>طريقة الاستماع:</strong> يمكنك الاستماع مباشرة من خلال النافذة أعلاه (الموقع الرسمي)، أو استخدام أحد أزرار الروابط المباشرة ثم الضغط على "تشغيل" في المشغل.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-main-text">هذا الموقع تم تطويره خالصاً لوجه الله تعالى، نسأل الله أن يجعله علماً نافعاً في ميزان الحسنات.</div>
+    <div class="footer-dua">إن استفدت من هذا الموقع فلا تنسَ أخاك <span class="footer-name">عادل محمد محمود</span> من صالح دعائك.</div>
+    <div class="footer-copy">&copy; <span id="footerYear"></span> طمأنينة — جميع الحقوق محفوظة، الإهداء لكل مسلم ومسلمة.</div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
